@@ -1,17 +1,36 @@
-﻿using Domain.Entities;
+﻿using Application.Interfaces;
+using Application.models;
+using Domain.Entities;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Web.Controllers
-{
-    [Route("/StudentController")]
+namespace Web.Controllers;
+
+    [ApiController]
+    [Route("api/students")]
     public class StudentController : Controller
     {
+        private readonly IStudentService _studentService;
+        public StudentController(IStudentService studentService) {
+            _studentService = studentService;
+        }
+
         [HttpGet]
-        [Route("/")]
-        public Student GetStudent()
+        public ActionResult<List<StudentDTO>> GetStudents()
         {
-            return new Student();
-        } 
+            return Ok(_studentService.GetStudents());
+        }
+
+        [HttpPost]
+        public IActionResult AddStudent(StudentDTO student)
+        {
+            if (student == null)
+            {
+                throw new ArgumentNullException(nameof(student));
+            }
+
+            _studentService.AddStudent(student);
+
+            return Created();
+        }
     }
-}

@@ -8,6 +8,7 @@ namespace Domain.Entities
 {
     public class Student : User
     {
+        public int Id { get; set; }
         public List<Consultation> Consultations {  get; set; }
         public List<Subject> Subjects { get; set; }
     }
