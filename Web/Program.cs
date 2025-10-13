@@ -60,6 +60,13 @@ using (var command = connection.CreateCommand())
     command.ExecuteNonQuery();
 }
 
+string baseUrl = builder.Configuration["PokeApi:BaseUrl"]!;
+builder.Services.AddHttpClient("pokeClient", client =>
+    {
+        client.BaseAddress = new Uri(baseUrl);
+    }
+);
+
 builder.Services.AddDbContext<ApplicationContext>(dbContextOptions => dbContextOptions.UseSqlite(connection));
 
 builder.Services.AddAuthentication("Bearer") //"Bearer" es el tipo de auntenticación que tenemos que elegir después en PostMan para pasarle el token
@@ -87,6 +94,7 @@ builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.Configure<AutenticacionServiceOptions>(
     builder.Configuration.GetSection(AutenticacionServiceOptions.AutenticacionService));
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
+builder.Services.AddScoped<PokeService>();
 #endregion
 
 
