@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace Infrastructure.Services
 {
-    public class AuthenticationService : ICustomAuthenticationService
+    public class AuthenticationService : IAuthenticationService
     {
         private readonly IUserRepository _userRepository;
         private readonly AutenticacionServiceOptions _options;

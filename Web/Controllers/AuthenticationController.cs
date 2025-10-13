@@ -12,7 +12,7 @@ namespace Web.Controllers
     {
         private readonly IAuthenticationService _authenticationService;
         public AuthenticationController(IAuthenticationService authenticationService) {
-            authenticationService = _authenticationService;
+            _authenticationService = authenticationService;
         }
 
         [HttpPost]

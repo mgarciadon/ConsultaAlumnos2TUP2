@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace Domain.Data.Interfaces
 {
-    public interface ICustomAuthenticationService
+    public interface IAuthenticationService
     {
         TokenResponse Authenticate(AuthenticationDTO authenticationRequest);
     }
