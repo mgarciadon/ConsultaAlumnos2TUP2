@@ -1,6 +1,8 @@
 ﻿using Application.Interfaces;
 using Application.models;
+using Application.models.Request;
 using Application.StudentData;
+using Domain.Data.Interfaces;
 using Domain.Entities;
 using System;
 using System.Collections.Generic;
@@ -12,9 +14,14 @@ namespace Application.Services
 {
     public class StudentService : IStudentService
     {
+        private readonly IStudentRepository _studentRepository;
+        public StudentService(IStudentRepository studentRepository) {
+            _studentRepository = studentRepository;
+        }
+
         public List<StudentDTO> GetStudents()
         {
-            var students = StudentData.StudentData.GetStudents();
+            var students = _studentRepository.GetAllStudents();
 
             List<StudentDTO> studentsList = new();
             foreach (var student in students)
@@ -32,7 +39,7 @@ namespace Application.Services
             return studentsList;
         }
 
-        public void AddStudent(StudentDTO student)
+        public void AddStudent(StudentCreateDTO student)
         {
             var entity = new Student();
 
@@ -41,8 +48,9 @@ namespace Application.Services
             entity.Email = student.Email;
             entity.PhoneNumber = student.PhoneNumber;
             entity.FileNumber = student.FileNumber;
+            entity.Password = student.Password;
 
-            StudentData.StudentData.CreateStudent(entity);
+            _studentRepository.AddStudent(entity);
         }
     }
 }

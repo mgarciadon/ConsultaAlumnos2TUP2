@@ -10,6 +10,7 @@ namespace Domain.Entities
 {
     public class Consultation
     {
+        public int Id { get; set; }
         public string Title { get; set; }
         public string Description { get; set; }
         public ConsultationState State { get; set; }

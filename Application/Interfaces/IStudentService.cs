@@ -1,4 +1,5 @@
 ﻿using Application.models;
+using Application.models.Request;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,6 @@ namespace Application.Interfaces
     public interface IStudentService
     {
         List<StudentDTO> GetStudents();
-        void AddStudent(StudentDTO student);
+        void AddStudent(StudentCreateDTO student);
     }
 }
